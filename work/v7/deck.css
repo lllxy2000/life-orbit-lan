@@ -1,0 +1,137 @@
+.tide-deck {
+  --tide-time:1080ms;
+  --tide-turn:-6deg;
+  --tide-tilt:17deg;
+  --tide-x:145%;
+  --tide-y:-49%;
+  position:relative;
+  display:block;
+  width:100%;
+  min-width:0;
+  height:auto;
+  aspect-ratio:108/150;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:9% / 6.5%;
+  background:none;
+  box-shadow:none;
+  appearance:none;
+  isolation:isolate;
+  overflow:visible;
+  line-height:0;
+  touch-action:manipulation;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.tide-deck:not(button),.tide-deck:disabled {pointer-events:none}
+.tide-deck>span,.tide-deck span>span,.tide-deck svg {
+  display:block;
+  position:absolute;
+  margin:0;
+  padding:0;
+  pointer-events:none;
+  border-radius:7% / 5%;
+}
+.tide-deck>span {inset:0 4% 6%}
+.tide-deck span>span,.tide-deck svg {inset:0;width:100%;height:100%;max-width:none}
+.tide-deck .tide-shadow {
+  background:#100c09;
+  transform:translate(2%,10%) rotate(var(--tide-turn)) scale(.98,.97);
+  box-shadow:0 4px 12px #06050799,3px 9px 15px #08040877;
+  filter:blur(3px);
+  opacity:.88;
+}
+.tide-bundle,.tide-flip {
+  transform:perspective(660px) rotateX(var(--tide-tilt)) rotateZ(var(--tide-turn));
+  transform-origin:50% 50%;
+}
+.tide-bundle:before {
+  content:"";
+  position:absolute;
+  inset:0 -1% -3.6% 0;
+  border-radius:7% / 5%;
+  background:
+    linear-gradient(90deg,#513012aa,transparent 11%,#fff1b335 52%,#ba854b5c 87%,#3c200bb5),
+    repeating-linear-gradient(179deg,#c09b65 0,#f8e5c1 .7px,#b79c75 1.25px,#70533a 1.6px);
+  box-shadow:0 1px 1px #100f1bb8,0 0 1px #130f08;
+}
+.tide-deck .tide-bottom {transform:translate(1.8%,6%) perspective(660px) rotateX(var(--tide-tilt)) rotateZ(calc(var(--tide-turn) + 1.2deg))}
+.tide-deck .tide-lower {transform:translate(.9%,3.8%) perspective(660px) rotateX(var(--tide-tilt)) rotateZ(calc(var(--tide-turn) - .6deg))}
+.tide-deck .tide-upper {transform:translate(.4%,1.6%) perspective(660px) rotateX(var(--tide-tilt)) rotateZ(calc(var(--tide-turn) + .5deg))}
+.tide-flight {transform-origin:50% 54%;transition:transform .24s ease-out}
+.tide-flip {transform-style:preserve-3d}
+.tide-obverse,.tide-reverse {
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background:#101c31;
+  box-shadow:0 1px 0 #d7bc8a,0 2px 2px #130d08b0;
+}
+.tide-obverse {transform:translateZ(.2px)}
+.tide-reverse {transform:rotateY(180deg) translateZ(.2px)}
+.tide-obverse:after,.tide-reverse:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(114deg,transparent 24%,#fffde32b 44%,#fff2bd44 47%,transparent 59%);
+  background-size:340% 100%;
+  background-position:100% 0;
+}
+button.tide-deck:enabled {cursor:pointer}
+button.tide-deck:enabled .tide-obverse {
+  box-shadow:0 1px #ecd494,0 3px 4px #1f1212b8,0 0 0 1px #f7cd82,0 0 14px #f6c26566;
+}
+button.tide-deck:enabled .tide-obverse:after {animation:tide-glint 3.4s ease-in-out infinite}
+button.tide-deck:focus-visible {outline:2px solid #ffe2a6;outline-offset:6px}
+@media(hover:hover) and (pointer:fine) {
+  button.tide-deck:enabled:hover .tide-flight {transform:translate(1%,-5%) rotate(2.5deg)}
+}
+button.tide-deck:enabled:active .tide-flight {transform:translate(0,1%);transition-duration:65ms}
+.tide-deck.tide-drawing {z-index:7}
+.tide-drawing .tide-lower {animation:tide-cut-low var(--tide-time) both}
+.tide-drawing .tide-upper {animation:tide-cut-high var(--tide-time) both}
+.tide-drawing .tide-flight {animation:tide-cast var(--tide-time) both;transition:none}
+.tide-drawing .tide-flip {animation:tide-rotate var(--tide-time) both}
+.tide-drawing .tide-obverse:after {animation:tide-glint 760ms 280ms both}
+@keyframes tide-glint {
+  0% {background-position:100% 0}
+  40%,100% {background-position:0 0}
+}
+@keyframes tide-cut-low {
+  0%,38%,100% {transform:translate(.9%,3.8%) perspective(660px) rotateX(var(--tide-tilt)) rotateZ(calc(var(--tide-turn) - .6deg))}
+  12% {transform:translate(-12%,8%) perspective(660px) rotateX(15deg) rotateZ(-15deg)}
+  23% {transform:translate(10%,2%) perspective(660px) rotateX(17deg) rotateZ(1deg)}
+  31% {transform:translate(-3%,4%) perspective(660px) rotateX(17deg) rotateZ(-8deg)}
+}
+@keyframes tide-cut-high {
+  0%,40%,100% {transform:translate(.4%,1.6%) perspective(660px) rotateX(var(--tide-tilt)) rotateZ(calc(var(--tide-turn) + .5deg))}
+  12% {transform:translate(26%,-7%) perspective(660px) rotateX(13deg) rotateZ(11deg)}
+  23% {transform:translate(-14%,-3%) perspective(660px) rotateX(15deg) rotateZ(-14deg)}
+  33% {transform:translate(4%,1%) perspective(660px) rotateX(17deg) rotateZ(-4deg)}
+}
+@keyframes tide-cast {
+  0%,40% {transform:translate(0,0) scale(1) rotate(0)}
+  13% {transform:translate(-22%,-8%) scale(1.03) rotate(-12deg)}
+  24% {transform:translate(22%,-4%) scale(1.03) rotate(10deg)}
+  33% {transform:translate(-3%,-1%) scale(1) rotate(-2deg)}
+  41% {transform:translate(0,0) scale(1) rotate(0);animation-timing-function:cubic-bezier(.24,.54,.42,1)}
+  64% {transform:translate(calc(var(--tide-x)*.48),calc(var(--tide-y)*1.32)) scale(1.23) rotate(10deg);animation-timing-function:cubic-bezier(.28,.06,.36,1)}
+  85% {opacity:1;transform:translate(calc(var(--tide-x)*.95),calc(var(--tide-y)*1.07)) scale(1.7) rotate(-1deg);animation-timing-function:ease-out}
+  100% {opacity:0;transform:translate(var(--tide-x),var(--tide-y)) scale(1.92) rotate(0)}
+}
+@keyframes tide-rotate {
+  0%,42% {transform:perspective(660px) rotateX(var(--tide-tilt)) rotateZ(var(--tide-turn)) rotateY(0)}
+  63% {transform:perspective(660px) rotateX(3deg) rotateZ(3deg) rotateY(-22deg);animation-timing-function:cubic-bezier(.5,.04,.3,1)}
+  91%,100% {transform:perspective(660px) rotateX(0) rotateZ(0) rotateY(-180deg)}
+}
+@media(max-width:640px) {
+  .tide-deck {--tide-x:103%;--tide-y:-59%}
+}
+@media(prefers-reduced-motion:reduce) {
+  .tide-deck .tide-bundle,.tide-deck .tide-flip,.tide-deck .tide-obverse:after {animation:none!important}
+  .tide-deck .tide-flight {transition:none;transform:none!important}
+  .tide-drawing .tide-flight {animation:tide-soft 120ms ease-out both}
+}
+@keyframes tide-soft {from{opacity:1}to{opacity:0}}

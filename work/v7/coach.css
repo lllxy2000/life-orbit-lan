@@ -1,0 +1,100 @@
+.coach{
+  display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;
+  align-items:center;gap:12px;padding:10px 16px;margin-top:12px;flex:none;
+  border:1px solid #ffd99730;border-radius:13px;
+  background:radial-gradient(ellipse 250px 140px at 0% 45%,#d3883b22,transparent),linear-gradient(112deg,#151427e6,#11142acf);
+  color:#f8eedf;font-size:14px;line-height:1.5
+}
+.coach:not(:has(.coach-api)){grid-template-columns:max-content minmax(0,1fr) max-content}
+[data-phase=playing] .coach{margin:0 3%;padding:7px 14px}
+.coach-host,.coach-controls,.coach-api,.coach-waves{display:flex;align-items:center;gap:8px}
+.coach-host{gap:12px;min-width:137px}
+.coach-host strong{font:600 15px/1.5 var(--serif);color:#ffe4b1;letter-spacing:.04em}
+.coach-host small{font-size:11px;letter-spacing:.03em;display:block;color:#d8c9b9}
+.coach-waves{width:38px;height:38px;justify-content:center;gap:3px;color:#fed697;border:1px solid #edbe7738;border-radius:50%;background:#fdc56d0a}
+.coach-waves i{height:5px;width:2px;background:currentColor;border-radius:5px}
+.coach-waves i:nth-child(even){height:12px}
+.coach-waves i:nth-child(3){height:20px}
+.coach[data-speaking=true] .coach-waves,.coach-waves.talking{background:#df973b2b;border-color:#ffcc72ab;box-shadow:0 0 16px #efae5c28}
+.coach[data-speaking=true] .coach-waves i,.coach-waves.talking i{animation:coach-talk .62s ease-in-out infinite alternate}
+.coach .coach-waves i:nth-child(even){animation-delay:-.41s}
+.coach .coach-waves i:nth-child(3){animation-delay:-.17s}
+@keyframes coach-talk{from{transform:scaleY(.35)}to{transform:scaleY(1.48)}}
+.coach-copy{display:flex;align-items:center;gap:9px;min-width:0;line-height:1.65;overflow-wrap:anywhere}
+.coach-copy:has(#caption:not(:empty)) #coach-line,#caption:empty,.coach [hidden]{display:none}
+#presenter-frame{height:54px;max-width:88px;object-fit:contain}
+.coach button{font-size:13px;line-height:1.4;padding:7px 10px;gap:5px;border-radius:8px;white-space:nowrap}
+.coach button:hover{background-color:#f8d58617}
+#coach-skip{color:#ffdfa3;border:1px solid #ecbf7d70;background:#ebb86512}
+#coach-skip:hover{background:#ebbe6e33}
+.coach button .icon{width:16px;height:16px}
+#coach-sound{color:#ffda96;border-color:#edc3884a}
+#coach-sound[data-active=true]{color:#c8c5d7;border-color:transparent}
+#coach-sound[data-active=true] span{position:absolute;clip-path:inset(100%);overflow:hidden;width:1px;height:1px}
+.coach-api{padding-left:12px;border-left:1px solid var(--edge);gap:5px}
+.coach .api-state{color:var(--mist);font-size:12px;max-width:156px;white-space:normal;text-align:left;padding:5px;line-height:1.4;border:0}
+.coach .api-state[data-state=online]{color:#aed6ff}
+.coach .api-state[data-state=error]{color:#ffb29d}
+#speech-control{display:flex;align-items:center;gap:8px;padding-left:4px;margin-left:auto}
+#speech-control .talk-ball{padding:2px 6px 2px 2px;gap:6px;border-radius:24px;flex:none;color:#ffe6ba;font-size:13px}
+#speech-control .talk-ball i{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #ffe7bcaa;border-radius:50%;background:radial-gradient(circle at 33% 15%,#ffd38a80,#7b5356a6 40%,#281d37 75%);box-shadow:inset 0 -2px 6px #ffd5933d,0 0 12px #ffcb791a}
+#speech-control .talk-ball[data-do=table-mic]{color:#d1e6ff}
+#speech-control .talk-ball[data-do=table-mic] i{border-color:#b8cdff88;background:radial-gradient(circle at 33% 15%,#9acbff8c,#495681bb 40%,#202046 75%)}
+#speech-control .talk-ball .icon{width:18px;height:18px}
+#speech-control .talk-ball[aria-pressed=true] i{background:radial-gradient(circle at 34% 12%,#ffc6b3,#c84e55 43%,#752147 85%);color:#fff;border-color:#ffbdab;box-shadow:0 0 0 2px #ff958833,0 0 12px #ff997d50}
+#speech-control .talk-ball[aria-pressed=true] span{color:#ffd6c9}
+#speech-control small{display:block;white-space:nowrap;font-size:10px}
+#wedding-news{position:absolute;top:calc(var(--mast,90px) / 2);left:3%;transform:translateY(-50%);pointer-events:none;z-index:12;max-width:25vw;width:max-content;align-items:center;gap:10px;border:1px solid #fdd79d9e;border-radius:14px;background:linear-gradient(112deg,#69384c,#2c2038 50%,#15132b);box-shadow:0 10px 40px #09041999;backdrop-filter:blur(12px);padding:5px 15px}
+#wedding-news:not([hidden]){display:flex}
+#wedding-news small{color:#ffceae;letter-spacing:.2em;font-size:12px}
+#wedding-news strong{display:block;color:#fff4d6;font:600 clamp(16px,1.5vw,21px)/1.32 var(--serif);overflow-wrap:anywhere}
+[data-phase=playing]:has(#wedding-news:not([hidden])) .brand{visibility:hidden}
+@media(max-width:1080px){
+  #wedding-news{padding:6px 10px;gap:6px}
+  #wedding-news i{display:none}
+}
+@media(max-width:800px){
+  [data-phase=playing]:has(#wedding-news:not([hidden])) .brand{visibility:visible}
+  [data-phase=playing]:has(#wedding-news:not([hidden])) .life-clock{visibility:hidden}
+  #wedding-news{top:calc(var(--mast,103px) - 30px);left:50%;transform:translate(-50%,-50%);max-width:96vw;padding:9px 16px;border-radius:30px}
+  #wedding-news span{display:flex;align-items:center;gap:10px}
+  #wedding-news small{letter-spacing:.05em;white-space:nowrap}
+}
+#wedding-news i{position:relative;width:44px;height:30px;flex:none}
+#wedding-news i:before,#wedding-news i:after{content:"";position:absolute;width:25px;height:25px;border-radius:50%;border:2px solid #ffe5aa;box-shadow:0 0 10px #ffae7840;transform:rotate(-20deg)}
+#wedding-news i:after{right:0;border-color:#ffb2ae;top:4px}
+@media(max-width:1080px){
+ #speech-control{padding:0;gap:3px}
+ #speech-control .talk-ball{font-size:12px;padding:2px;gap:4px}
+ #speech-control .talk-ball i{height:30px;width:30px}
+ .coach .api-state{max-width:84px;font-size:11px}
+}
+@media(max-width:800px){
+ .coach .coach-api{min-width:0;flex-wrap:wrap}
+ .coach .coach-api .api-state{white-space:normal;min-width:58px;max-width:112px;font-size:11px;padding:2px 0;flex:1;justify-content:flex-start}
+ .coach .coach-api [data-do=present], .coach .coach-api [data-do=voice-info].plain{padding:6px 3px;font-size:11px}
+ #speech-control .talk-ball{font-size:11px}
+ #speech-control .talk-ball i{height:29px;width:29px}
+}
+@media(max-width:1000px){
+  .coach{gap:6px 9px;padding:8px 10px}
+  .coach-api{gap:4px;padding-left:8px}
+  .coach-api button{font-size:12px;padding:7px}
+  .coach-host{min-width:0;gap:7px}
+  .api-state{max-width:94px}
+}
+@media(max-width:800px){
+  .coach,.coach:not(:has(.coach-api)),[data-phase=playing] .coach{grid-template-columns:minmax(0,1fr) max-content;gap:5px 6px;padding:8px 12px;font-size:13px}
+  .coach-host{grid-area:1/1}
+  .coach-controls{grid-area:1/2;gap:3px}
+  .coach-host strong{font-size:14px}
+  .coach-waves{width:32px;height:32px;gap:2px}
+  .coach-copy{grid-area:2/1/3/-1;line-height:1.45}
+  .coach-api{grid-area:3/1/4/-1;border:0;padding:0;gap:5px}
+  .api-state{margin-right:auto;max-width:none;font-size:11px}
+  .coach button{padding:6px 7px;font-size:12px}
+  .coach .coach-api button{padding:5px 9px}
+  .coach:not(:has(.coach-api)){row-gap:4px}
+}
+@media(max-width:375px){.coach-waves,#coach-skip .icon{display:none}.coach button{font-size:11px;padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){.coach[data-speaking=true] .coach-waves i,.coach-waves.talking i{animation:none}}

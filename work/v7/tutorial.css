@@ -1,0 +1,167 @@
+.tutorial-page{
+  --gold:#ffda98;--ice:#abdcff;--rose:#ffa89c;
+  overflow-wrap:anywhere;width:min(1090px,100%);margin:clamp(25px,6svh,72px) auto 38px;
+  padding:clamp(28px,4vw,56px);display:grid;align-items:center;
+  background:linear-gradient(125deg,#202036f5,#0b0d20f5);border:1px solid #e5d0b344;
+  border-radius:20px;box-shadow:0 20px 80px #06081b55
+}
+.tutorial-page h2{font-size:clamp(28px,2.55vw,39px);color:#fff2d9;letter-spacing:.04em;text-wrap:balance}
+.tutorial-page p,.tutorial-copy li{color:#e1e3f5;line-height:1.85;font-size:16px}
+.tutorial-page b{font-weight:600;color:var(--gold)}
+.tutorial-page small{font-size:14px}
+.tutorial-page ol,.tutorial-page ul,.tutorial-page dl,.tutorial-page dd{padding:0;margin:0}
+.tutorial-buttons{display:flex;gap:12px;align-items:center}
+.tutorial-buttons button{min-height:48px;min-width:110px}
+.tutorial-buttons .primary{padding:11px 24px;min-width:145px}
+.tutorial-buttons .soft:hover,.tutorial-top button:hover{background:#edc48c21;color:var(--gold)}
+.tutorial-buttons .primary:hover{filter:brightness(1.08)}
+.tutorial-home{
+  grid-template-columns:1.1fr 1fr;column-gap:4%;isolation:isolate;position:relative;overflow:hidden;
+  background:linear-gradient(95deg,#101226fb 2%,#0f1227ef 39%,#231e3838 92%),linear-gradient(0deg,#080a25cc,transparent 65%),url('/media/plain.webp') 67% 50%/cover
+}
+.tutorial-intro{grid-area:1/1}
+.tutorial-intro h2{font-size:clamp(34px,3.7vw,52px);margin:17px 0 12px}
+.tutorial-intro p{max-width:26em}
+.tutorial-intro>small{margin-top:16px}
+.tutorial-harbour{grid-area:1/2;position:relative;isolation:isolate;width:100%;aspect-ratio:4/3}
+.tutorial-harbour>img{display:block;width:100%;filter:drop-shadow(0 22px 12px #020724a6)}
+.tutorial-harbour .portrait{position:absolute;left:40.466%;bottom:26.7%;height:29%;transform:translateX(-50%);filter:drop-shadow(0 4px 3px #2011267a)}
+.tutorial-harbour:before,.tutorial-harbour:after{
+  content:"";position:absolute;z-index:-1;left:-7%;width:114%;height:32%;bottom:3%;border:1px solid #ffd39490;
+  border-radius:50%;box-shadow:0 0 24px #ffa34b31,inset 0 0 22px #ffad4936
+}
+.tutorial-harbour:after{bottom:7%;border-color:#99ccff70;box-shadow:0 0 24px #87cfff3b}
+.tutorial-route{list-style:none;display:flex;gap:clamp(14px,2.5vw,38px);justify-content:center}
+.tutorial-route li{position:relative;color:var(--mist);font-size:14px;white-space:nowrap}
+.tutorial-route li+li:before{
+  position:absolute;content:"";left:calc(clamp(14px,2.5vw,38px) / -2 - 2px);top:calc(50% - 2px);
+  width:4px;height:4px;transform:rotate(45deg);background:#e9c99666
+}
+.tutorial-route [aria-current]{color:var(--gold)}
+.tutorial-route [aria-current]:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:currentColor}
+.tutorial-intro .tutorial-route{justify-content:flex-start;margin:20px 0 32px}
+.tutorial-intro .tutorial-route li{color:var(--gold)}
+.tutorial-wait{margin-top:20px;padding-top:14px;border-top:1px solid var(--edge)}
+.tutorial-wait strong{font-weight:550;color:var(--gold)}
+.tutorial-wait ul{margin-top:8px}
+.tutorial-wait li{display:flex;gap:9px;align-items:center;padding:7px 0}
+.tutorial-wait .avatar{--seat:#efd6aa8a;width:32px;height:32px}
+.tutorial-wait bdi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tutorial-wait em{color:var(--gold);font-size:13px}
+.tutorial-wait li span:last-child{margin-left:auto;color:var(--ice);font-size:14px;white-space:nowrap}
+.tutorial-wait [data-ready=true] span:last-child{color:var(--gold)}
+.tutorial-wait [data-online=false] span:last-child{color:var(--rose)}
+.tutorial-lesson{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:6%;
+  grid-template-areas:"top top" "visual heading" "visual copy" "visual actions";
+  grid-template-rows:auto auto 1fr auto;padding-top:17px
+}
+.tutorial-top{
+  grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:14px;margin-bottom:clamp(26px,4vw,45px);border-bottom:1px solid var(--edge)
+}
+.tutorial-top .kicker{letter-spacing:.09em}
+.tutorial-top button{padding:9px 6px;min-height:44px;font-size:14px}
+.tutorial-lesson h2{grid-area:heading}
+.tutorial-copy{grid-area:copy;margin:16px 0 25px;font-size:16px}
+.tutorial-copy>*+*{margin-top:12px}
+.tutorial-copy ol,.tutorial-copy ul{margin-top:12px;padding-left:1.35em}
+.tutorial-copy li+li{margin-top:5px}
+.tutorial-copy li::marker{color:var(--gold)}
+.tutorial-lesson .tutorial-buttons{grid-area:actions}
+.tutorial-visual{
+  grid-area:visual;min-height:300px;align-self:stretch;display:grid;align-items:center;
+  padding:clamp(20px,2.3vw,36px);text-align:center;
+  background:radial-gradient(ellipse at 50% 105%,#a26c5b55,transparent 70%),linear-gradient(155deg,#24263e,#0e142d);
+  border:1px solid #ffdb993b;border-radius:15px;box-shadow:inset 0 0 30px #08091c4d
+}
+.tutorial-visual small{letter-spacing:.12em;color:var(--mist)}
+.tutorial-visual strong{display:block;font:500 clamp(45px,4.6vw,67px)/1.35 Georgia,var(--serif);color:var(--gold);margin:9px 0}
+.tutorial-ledger>div{font-size:14px}
+.tutorial-ledger dl{border-top:1px solid var(--edge);padding-top:20px;margin-top:25px;display:flex;justify-content:space-around;gap:8px}
+.tutorial-ledger dt{font-size:13px;color:var(--mist)}
+.tutorial-ledger dd{color:var(--white);font:500 clamp(17px,1.6vw,23px)/1.6 Georgia,serif}
+.tutorial-ledger dl div:last-child dd{color:var(--gold)}
+.tutorial-layers{display:grid;grid-template-rows:repeat(3,1fr);min-height:230px}
+.tutorial-layers>div{display:grid;grid-template-columns:34% 1fr;align-items:center;text-align:left;column-gap:8%;font-size:14px;color:#e0def0}
+.tutorial-layers b{align-self:end;font:600 21px/1.5 var(--serif);letter-spacing:.1em;color:var(--orbit)}
+.tutorial-layers>div:first-child{--orbit:var(--gold)}
+.tutorial-layers>div:nth-child(2){--orbit:var(--ice)}
+.tutorial-layers>div:last-child{--orbit:var(--rose)}
+.tutorial-layers i{
+  grid-row:span 2;position:relative;width:100%;aspect-ratio:3/1;align-self:center;border:2px solid currentColor;color:var(--orbit);
+  border-radius:50%;box-shadow:inset 0 0 15px color-mix(in srgb,currentColor 25%,transparent),0 0 16px #070d24
+}
+.tutorial-layers i:before{position:absolute;content:"";inset:15%;border:1px dashed currentColor;border-radius:50%;opacity:.6}
+.tutorial-layers i:after{content:"";position:absolute;left:26%;bottom:-3px;width:8px;height:8px;transform:rotate(45deg);background:currentColor;box-shadow:0 0 12px currentColor}
+.tutorial-die{
+  display:grid;grid-template-columns:repeat(2,1fr);place-items:center;gap:7px 24px;width:max-content;
+  margin:30px auto 42px;transform:rotate(-12deg);padding:13px;border-radius:15px;
+  background:linear-gradient(135deg,#ffefd0,#edc081);box-shadow:0 5px 0 #a5754e,0 13px 26px #0b091986
+}
+.tutorial-die i{width:12px;height:12px;border-radius:50%;background:#211528}
+.tutorial-turn ol{display:grid;list-style:none;grid-template-columns:repeat(7,1fr);position:relative}
+.tutorial-turn ol:before{content:"";position:absolute;left:7%;right:7%;top:5px;height:1px;background:#e4bc83}
+.tutorial-turn li{position:relative;font-size:clamp(11px,1vw,14px);white-space:nowrap;color:var(--mist)}
+.tutorial-turn i{display:block;width:11px;height:11px;margin:0 auto 12px;border:1px solid #efca88;background:#171629;border-radius:50%}
+.tutorial-turn [data-stop=true]{color:var(--gold)}
+.tutorial-turn [data-stop=true] i{border-radius:2px;background:currentColor;transform:rotate(45deg);box-shadow:0 0 14px #ffd59890}
+.tutorial-energy strong span{font-size:.5em;color:var(--mist)}
+.tutorial-energy>div{display:flex;height:18px;gap:5px;margin:16px auto 32px;transform:skewX(-18deg)}
+.tutorial-energy i{flex:1;background:#ffffff21}
+.tutorial-energy i[data-on=true]{background:linear-gradient(110deg,#ffe5b3,#efbd76);box-shadow:0 0 10px #f8ac5d2b}
+.tutorial-energy p{font-size:14px;color:var(--mist)}
+.tutorial-energy b{display:block;font-size:18px}
+@media(max-width:900px){
+  .tutorial-page{padding:24px;column-gap:4%}
+  .tutorial-visual{padding:16px}
+  .tutorial-lesson{padding-top:9px}
+  .tutorial-copy li,.tutorial-page p{font-size:15px}
+  .tutorial-top{margin-bottom:24px;padding-bottom:8px}
+}
+@media(max-width:760px){
+  .tutorial-page{width:min(100%,490px);margin:16px auto 26px;border-radius:15px;padding:19px;display:flex;flex-direction:column;align-items:stretch}
+  .tutorial-home{background:linear-gradient(0deg,#0d1126 40%,#15152cb3 70%,#17152633),url('/media/plain.webp') 63% 40%/cover}
+  .tutorial-harbour{width:min(74%,240px);aspect-ratio:4/3;align-self:center;margin:-20px 0 7px}
+  .tutorial-home:has(.tutorial-wait) .tutorial-harbour{display:none}
+  .tutorial-home:has(.tutorial-wait){background:linear-gradient(145deg,#212137f5,#0b0d20f5)}
+  .tutorial-intro h2{font-size:29px;margin:9px 0}
+  .tutorial-intro>small,.tutorial-copy small{font-size:13px}
+  .tutorial-intro .tutorial-route{margin:12px 0 21px;justify-content:space-between}
+  .tutorial-route li{font-size:13px}
+  .tutorial-buttons{gap:10px}
+  .tutorial-buttons button,.tutorial-buttons .primary{min-width:0;padding:9px 14px;min-height:44px;flex:1}
+  .tutorial-lesson{padding-top:7px}
+  .tutorial-lesson h2{font-size:24px;line-height:1.38;margin:12px 0}
+  .tutorial-top{padding-bottom:4px;margin-bottom:0}
+  .tutorial-top .tutorial-route{display:none}
+  .tutorial-top button{font-size:13px}
+  .tutorial-visual{order:1;min-height:0;padding:14px;border-radius:10px}
+  .tutorial-copy{order:2;margin:14px 0 19px}
+  .tutorial-copy p,.tutorial-copy li,.tutorial-page p{font-size:14px;line-height:1.7}
+  .tutorial-copy>*+*,.tutorial-copy ol,.tutorial-copy ul{margin-top:8px}
+  .tutorial-lesson .tutorial-buttons{order:3}
+  .tutorial-visual small{font-size:13px}
+  .tutorial-visual strong{font-size:35px;margin:3px 0}
+  .tutorial-ledger>div{font-size:13px}
+  .tutorial-ledger dl{padding-top:9px;margin-top:10px}
+  .tutorial-ledger dd{font-size:16px}
+  .tutorial-layers{min-height:174px}
+  .tutorial-layers>div{font-size:13px;grid-template-columns:27% 1fr}
+  .tutorial-layers b{font-size:17px}
+  .tutorial-die{gap:5px 16px;margin:15px auto 23px;padding:8px;border-radius:10px}
+  .tutorial-die i{width:8px;height:8px}
+  .tutorial-turn i{margin-bottom:8px}
+  .tutorial-energy>div{margin:5px auto 14px;height:12px}
+  .tutorial-energy b{font-size:16px}
+}
+@media(max-width:370px){
+  .tutorial-page{padding-inline:13px}
+  .tutorial-route li{font-size:12px}
+  .tutorial-turn li{font-size:10px}
+  .tutorial-intro .tutorial-route{gap:12px}
+  .tutorial-visual{padding-inline:10px}
+  .tutorial-top .kicker{letter-spacing:0}
+  .tutorial-wait li{gap:5px}
+  .tutorial-wait li span:last-child{font-size:12px}
+}

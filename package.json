@@ -1,0 +1,13 @@
+{
+  "name": "life-orbit",
+  "version": "8.4.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node work/v7/server.mjs",
+    "build:mac": "bash work/native7/build-link.sh",
+    "test": "node --test --test-concurrency=1 work/v7/tests/*.test.mjs"
+  },
+  "dependencies": { "ws": "8.23.1" }
+}
