@@ -47,6 +47,7 @@ export function createSpeechChannel({authorize,transcription}){
       clearTimeout(timeout)
       timeout=setTimeout(()=>stop({error:'语音识别超时，请重新点按。'},'ASR_TIMEOUT'),sessionMs)
       provider=startTranscription({
+        language:data.language==='en'?'en':'zh',
         ready(){if(valid()){ready=true;send({ready:true})}},
         result(text){
           if(!valid()) return

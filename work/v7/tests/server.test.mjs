@@ -17,7 +17,7 @@ const source=fileURLToPath(new URL('../',import.meta.url))
 const videos=['marriage','birth','adoption','divorce'].map(name=>'media/scenes/'+name+'.mp4')
 const images=['media/plain.webp','media/high.webp','media/storm.webp','media/actors/00a.webp',
   'media/actors/112b.webp','media/tiles/chance.webp']
-const scripts=['app.js','tutorial.js','camera.js','speech-input.js','profile-commands.mjs','coach.js','coach.mjs','cast.js','chapters.js','deck.js','table.js','board.js','voice.js','journey.js','economy.mjs','stage.js','dictation.js']
+const scripts=['app.js','language.js','english.js','english-ui.js','english-a.js','english-b.js','english-c.js','english-commands.js','tutorial.js','camera.js','speech-input.js','profile-commands.mjs','coach.js','coach.mjs','cast.js','chapters.js','deck.js','table.js','board.js','voice.js','journey.js','economy.mjs','stage.js','dictation.js']
 
 function externalGame(folder,edit){
   const game=join(folder,'演示.app','Contents','Resources','game')
@@ -25,7 +25,7 @@ function externalGame(folder,edit){
   mkdirSync(cards)
   for(const sub of ['cards','media/actors','media/tiles','media/scenes']) mkdirSync(join(game,sub),{recursive:true})
   const files=['server.mjs','web-page.mjs','access.mjs','asr-channel.mjs','asr.mjs','camera.css','narration.mjs','coach.css','tutorial.css','game.mjs','cards.mjs','cards/loader.mjs','credentials.mjs',
-    'lan.mjs','presenter.mjs','realtime.mjs','voice-provider.mjs','session-log.mjs','index.html','style.css','cast.css','chapters.css',
+    'lan.mjs','presenter.mjs','realtime.mjs','voice-provider.mjs','session-log.mjs','english.css','index.html','style.css','cast.css','chapters.css',
     'journey.css','dictation.css','stage.css','deck.css','table.css','board.css','cosmos.svg','horizon.svg','age20.svg','age30.svg','age40.svg','age50.svg',...scripts]
   for(const file of files) copyFileSync(join(source,file),join(game,file))
   cpSync(fileURLToPath(new URL('.',import.meta.resolve('ws'))),join(game,'node_modules','ws'),{recursive:true,dereference:true})

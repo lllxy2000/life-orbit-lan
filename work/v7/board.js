@@ -19,6 +19,7 @@ function compass(direction){
     <circle r="9" fill="#171529" stroke-width="3"/>
   </g>`
 }
+const mapLabels={起点:'Start',机会:'Chance',觉察:'Reflect',结算日:'Payday',慈善:'Give',结婚:'Marry',精力补给:'Rest',行情:'Market',逆流入口:'Setback',生子:'Child',梦想:'Dream',逆流:'Risk',重启:'Restart'}
 function cellMark(name,radius,angle,target,small){
   const focus=name==='梦想'
   const important=focus||name==='结算日'||name==='逆流入口'||name==='重启'
@@ -31,8 +32,9 @@ function cellMark(name,radius,angle,target,small){
   const color=target?'#211526':name==='逆流入口'?'#ffa19a':focus?'#ffd48f':'currentColor'
   return `<g transform="translate(${point})" fill="${color}" font-weight="${important?650:500}">
     ${target?'<rect x="-26" y="-18" width="52" height="36" rx="12" fill="#ffda95"/>':''}
-    <text y="${second?-2:6}" font-size="${name.length===3?15.8:17}">${escapeText(first)}</text>
-    ${second?`<text y="16" font-size="17">${escapeText(second)}</text>`:''}
+    <text class="tile-en" translate="no" y="4" font-size="12">${escapeText(mapLabels[name]??name)}</text>
+    <text class="tile-zh" translate="no" y="${second?-2:6}" font-size="${name.length===3?15.8:17}">${escapeText(first)}</text>
+    ${second?`<text class="tile-zh" translate="no" y="16" font-size="17">${escapeText(second)}</text>`:''}
   </g>`
 }
 function marker(group,seat,active,radius,angle,small){
@@ -100,7 +102,7 @@ export function board(room,seat){
     const color=routes.find(layer=>layer.name===person.flow).hue
     const own=person.seat===seat,acting=person.seat===room.active
     return `<div class="map-person" style="--seat:${palette[person.seat]};--track:${color}">
-      <b>${person.seat+1}</b><span>${own?'我 · ':''}${escapeText(person.name)}${acting?' ▾':''}</span>
+      <b>${person.seat+1}</b><span>${own?'我 · ':''}<bdi${person.bot?'':' translate="no"'}>${escapeText(person.name)}</bdi>${acting?' ▾':''}</span>
       <small>${person.flow}层 · ${person.position+1} 格 · ${escapeText(room.tracks[person.flow][person.position])}</small></div>`
   }).join('')
   return `${drawing(room,seat,false)}<div class="map-people">${players}</div>`

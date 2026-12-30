@@ -58,13 +58,13 @@ copy_release_files() {
 game="$resources/game"
 copy_release_files "$source_dir" "$game" index.html \
     {age20,age30,age40,age50,cosmos,horizon}.svg \
-    {board,camera,cast,chapters,coach,deck,dictation,journey,stage,style,table,tutorial}.css \
-    {app,board,camera,cast,chapters,coach,deck,dictation,journey,speech-input,stage,table,tutorial,voice}.js \
+    {board,camera,cast,chapters,coach,deck,dictation,english,journey,stage,style,table,tutorial}.css \
+    {app,board,camera,cast,chapters,coach,deck,dictation,english,english-a,english-b,english-c,english-commands,english-ui,journey,language,speech-input,stage,table,tutorial,voice}.js \
     {access,asr-channel,asr,cards,coach,credentials,economy,game,lan,narration,presenter}.mjs \
     {profile-commands,realtime,server,session-log,voice-provider,web-page}.mjs
 cards=({企业,伴侣,副业,慈善,房产,机会,梦想,生子,精力补给,结婚,结算日,职业,行情,觉察,起点,逆流,重启,金融}.json)
 copy_release_files "$source_dir/cards" "$game/cards" "${cards[@]}" loader.mjs
-copy_release_files "$source_dir/cards" "$stage/牌库" "${cards[@]}" 改牌说明.md
+copy_release_files "$source_dir/cards" "$stage/牌库" "${cards[@]}" 改牌说明.md Editing.en.md
 copy_release_files "$source_dir/media" "$game/media" {plain,high,storm}.webp
 copy_release_files "$source_dir/media/actors" "$game/media/actors" {0..11}{0,1,2}{a,b}.webp
 copy_release_files "$source_dir/media/tiles" "$game/media/tiles" {stair,summit,back,port,chance,mind}.webp

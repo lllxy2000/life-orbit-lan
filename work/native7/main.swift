@@ -38,7 +38,11 @@ if CommandLine.arguments.dropFirst().first == "--qr" {
 }
 
 private let entryFile = "server.mjs", fragmentName = "host=", titleText = "Life Orbit"
-private let productLine = "人生沙盘  ·  Mac 主机"
+private func localized(_ chinese: String, _ english: String) -> String {
+    Locale.preferredLanguages.first?.hasPrefix("en") == true ? english : chinese
+}
+
+private let productLine = localized("人生沙盘  ·  Mac 主机", "Life simulation  ·  Mac host")
 
 private extension NSColor {
     convenience init(hex: Int) {
@@ -92,7 +96,7 @@ final class HostDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let menu = NSMenu()
         let appItem = menu.addItem(withTitle: titleText, action: nil, keyEquivalent: "")
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "退出 " + titleText, action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: localized("退出 ", "Quit ") + titleText, action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         NSApp.mainMenu = menu
 
@@ -145,9 +149,9 @@ final class HostDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             root.addSubview(control)
             return control
         }
-        primary = button("打开游戏", frame: NSRect(x: 29, y: 27, width: 186, height: 46),
+        primary = button(localized("打开游戏", "Open game"), frame: NSRect(x: 29, y: 27, width: 186, height: 46),
                          action: #selector(openOrRetry), primary: true)
-        _ = button("停止并退出", frame: NSRect(x: 227, y: 27, width: 150, height: 46),
+        _ = button(localized("停止并退出", "Stop & quit"), frame: NSRect(x: 227, y: 27, width: 150, height: 46),
                    action: #selector(stopHost), primary: false)
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -164,10 +168,10 @@ final class HostDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         guard process == nil else { return }
         gameURL = nil
         primary.isEnabled = false
-        primary.title = "正在启动…"
+        primary.title = localized("正在启动…", "Starting…")
         dot.layer?.backgroundColor = NSColor.coral.cgColor
-        status.stringValue = "正在启动游戏主机"
-        hint.stringValue = "准备就绪后，将自动打开默认浏览器。"
+        status.stringValue = localized("正在启动游戏主机", "Starting host")
+        hint.stringValue = localized("准备就绪后，将自动打开默认浏览器。", "Your browser will open when the game is ready.")
         guard let launcher = Bundle.main.executableURL, let resources = Bundle.main.resourceURL else {
             return failed()
         }
@@ -235,9 +239,9 @@ final class HostDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func failed() {
         gameURL = nil
         dot.layer?.backgroundColor = NSColor.coral.cgColor
-        status.stringValue = "游戏主机未运行"
-        hint.stringValue = "请重新启动。若仍然失败，请重新解压完整的应用。"
-        primary.title = "重新启动"
+        status.stringValue = localized("游戏主机未运行", "Host is offline")
+        hint.stringValue = localized("请重新启动。若仍然失败，请重新解压完整的应用。", "Restart or extract the full app again.")
+        primary.title = localized("重新启动", "Restart")
         primary.isEnabled = true
     }
 
@@ -250,16 +254,16 @@ final class HostDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         gameURL = url
         dot.layer?.backgroundColor = NSColor(hex: 0x9EB0FF).cgColor
-        status.stringValue = "本机游戏已启动"
-        hint.stringValue = "对局期间请保持 Mac 联网、唤醒，并保留此窗口。"
-        primary.title = "重新打开游戏"
+        status.stringValue = localized("本机游戏已启动", "Game running")
+        hint.stringValue = localized("对局期间请保持 Mac 联网、唤醒，并保留此窗口。", "Stay online. Keep this window open and Mac awake.")
+        primary.title = localized("重新打开游戏", "Reopen game")
         primary.isEnabled = true
         openOrRetry()
     }
 
     @objc private func openOrRetry() {
         if let url = gameURL {
-            if !NSWorkspace.shared.open(url) { hint.stringValue = "无法打开默认浏览器，请检查浏览器设置后重试。" }
+            if !NSWorkspace.shared.open(url) { hint.stringValue = localized("无法打开默认浏览器，请检查浏览器设置后重试。", "Check your default browser and try again.") }
         } else { launch() }
     }
 

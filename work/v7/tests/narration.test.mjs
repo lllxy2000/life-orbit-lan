@@ -59,6 +59,23 @@ test('点名从只读棋局获取，在工作流冲突重试后仍然保留当�
   assert.equal(voice.current,'start')
 })
 
+test('切换语言会更新当前会话的工作流和播报，保留连接',async context=>{
+  const {presenter,last,prompt}=await presenterSimulation(context)
+  presenter.setLanguage('en')
+  const english=last('session.update').session
+  assert.equal(english.assistant_name,'Nova')
+  assert.match(english.system_prompt,/English/)
+  assert.equal(english.workflows.length,workflows.length)
+  assert.doesNotMatch(JSON.stringify(english.workflows),/[一-鿿]/)
+  presenter.guide('age25')
+  assert.match(prompt(),/25/)
+  assert.match(prompt(),/Time flies/)
+  presenter.setLanguage('zh')
+  assert.equal(last('session.update').session.assistant_name,'小星')
+  presenter.guide('age30')
+  assert.match(prompt(),/30岁/)
+})
+
 async function presenterSimulation(context,{registry=true,videoReady=true}={}){
   const clock=context.mock.timers
   clock.enable({apis:['setTimeout','Date'],now:1000})

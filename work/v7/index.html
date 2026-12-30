@@ -27,6 +27,7 @@
       </svg>
       <div>Life Orbit<small>人生沙盘</small></div>
     </div>
+    <button type="button" id="language" lang="en" translate="no" aria-label="Switch to English">EN</button>
     <nav id="nav"></nav>
   </header>
   <aside id="offline" hidden role="status">与主机的连接中断，正在重连…</aside>
@@ -35,15 +36,22 @@
       <strong>Life Orbit</strong>
       <span id="boot-status">正在打开房间…</span>
       <button type="button" id="boot-retry" hidden>重新加载</button>
-      <noscript>请用 Safari、Edge 或 Chrome 打开完整邀请链接，并允许网页使用 JavaScript。</noscript>
+      <noscript>请用 Safari、Edge 或 Chrome 打开完整邀请链接，并允许网页使用 JavaScript。<br>Open the full invite in Safari, Edge or Chrome with JavaScript enabled.</noscript>
     </div>
   </main>
   <script>
     (function(){
       var retry=document.getElementById('boot-retry')
+      var preferred=new URLSearchParams(location.search).get('lang')
+      try{preferred=preferred||localStorage.getItem('life-orbit-language')}catch{}
+      if(preferred==='en'){
+        document.documentElement.lang='en'
+        document.getElementById('boot-status').textContent='Opening room…'
+        retry.textContent='Reload'
+      }
       function failed(){
         if(!document.getElementById('boot')) return
-        document.getElementById('boot-status').textContent='游戏没有加载完成。请重试，或复制完整邀请链接到 Safari、Edge 或 Chrome 打开。'
+        document.getElementById('boot-status').textContent=preferred==='en'?'Game failed to load. Retry or open the full invite in Safari, Edge or Chrome.':'游戏没有加载完成。请重试，或复制完整邀请链接到 Safari、Edge 或 Chrome 打开。'
         retry.hidden=false
       }
       retry.onclick=function(){location.reload()}
@@ -66,6 +74,7 @@
   <link rel="stylesheet" href="/coach.css">
   <link rel="stylesheet" href="/tutorial.css">
   <link rel="stylesheet" href="/camera.css">
+  <link rel="stylesheet" href="/english.css">
   <script type="module" src="/app.js"></script>
   <style id="city"></style>
 </body>

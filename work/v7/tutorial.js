@@ -36,7 +36,7 @@ function waiting(room,me){
     const progress=state==='done'?'已完成':state==='skipped'?'已跳过':state==='choose'?'正在选择':'学习中 '+state+' / '+lessons.length
     return `<li data-ready="${ready(player)}" data-online="${player.online}">
       <span class="avatar face">${likeness(player.look)}</span>
-      <bdi>${escapeText(player.name)}</bdi>${player===me?'<em>我</em>':''}
+      <bdi translate="no">${escapeText(player.name)}</bdi>${player===me?'<em>我</em>':''}
       <span>${player.online?progress:'已断线，等待重连'}</span>
     </li>`
   }).join('')

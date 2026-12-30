@@ -1,4 +1,6 @@
 import {table,orient,travelTime,locationTitle} from './table.js'
+import {installLanguage,language} from './language.js'
+import {parseEnglishProfile} from './english-commands.js'
 import {parseProfile} from './profile-commands.mjs'
 import {createCamera} from './camera.js'
 import {openCast,likeness,cast,tones,haircuts} from './cast.js'
@@ -87,7 +89,8 @@ const numeral=value=>String(value).padStart(2,'0')
 const careerName=p=>clean(room.careers[p.career].name)
 const dreamName=p=>clean(room.dreams[p.dream].name)
 const personAt=id=>room.players.find(item=>item.seat===id)
-const named=id=>clean(personAt(id)?.name||'同行者')+(personAt(id)?.bot?' · 电脑':'')
+const playerLabel=player=>!player?'同行者':player.bot?clean(player.name)+' · 电脑':'<bdi translate="no">'+clean(player.name)+'</bdi>'
+const named=id=>playerLabel(personAt(id))
 const palette=['#ffd281','#84bdff','#f495bf','#bd9aff','#ff927a','#aeb9ff']
 const seatLabel=person=>`<span class="avatar face" id="avatar${person.seat}" style="--seat:${palette[person.seat]}">${likeness(person.look)}</span>`
 const totalBells=24
@@ -128,7 +131,8 @@ function spokenProfile(text,field){
   const editing=field.id==='cast-voice'
   if(editing&&!audition?.panel.open) return
   const selected={...mine(),...(editing?audition.selection():{})}
-  const response=parseProfile(text,{cast,tones,haircuts,careers:room.careers,dreams:room.dreams,...selected})
+  const parse=language()==='en'?parseEnglishProfile:parseProfile
+  const response=parse(text,{cast,tones,haircuts,careers:room.careers,dreams:room.dreams,...selected})
   const status=field.querySelector('.dictation-status')
   const options=field.querySelector('.spoken-options')
   if(response.error){
@@ -174,7 +178,7 @@ function spokenProfile(text,field){
   }
   apply(response.changes,response.action)
 }
-installDictation({authorize:()=>({host,join,key}),onProfile:spokenProfile})
+installDictation({authorize:()=>({host,join,key,language:language()}),onProfile:spokenProfile})
 function rules(){
   dialog('从二十岁到六十岁',`<div class="guide"><h3>启程</h3><p>性别、职业和梦想入座时随机抽取，开局前可以重抽或手选。房主选择 2–6 个座位和五档时长，默认 40 分钟，每 5 年用时 5 分钟。沉浸档可延长到 105 或 115 分钟，空位交给电脑。难度由房主开局前锁定，依次影响起始现金、本人基础开支、新项目月收益和逆流中疾病、意外、家庭牌的基础费用。标准档按牌面原值计算。每响 3 声钟长大 5 岁，第 24 声钟到 60 岁。</p>
     <h3>轮流掷骰</h3><p>从普通层小圈的起点出发，按骰子点数前进，落在哪格就处理哪件事。一般操作限时 45 秒。自己掷骰前可选「本轮不参加」，原地休息恢复 2 点精力，前两次免费，以后每次支付月总收入的 10%，不足一元向上取整。每经过一个结算日，结算一次月现金流。同一掷骰经过多次会合并，临时收支只算一次。点击「确认结算」即可，路过不能补精力。正好停在结算日，可选择另付月总收入的 10%，掷一颗骰按点数恢复 1–6 点，最多 10 点，不额外走格。超时将放弃正现金流和额外进账，负现金流及临时支出仍会扣除。</p>
@@ -568,7 +572,7 @@ function portrait(me){
 }
 function tableSeats(){
   return `<div class="table-seats">${room.players.map(player=>`<button class="chair ${player.seat===room.active?'active':''}" data-do="roster" style="--seat:${palette[player.seat]}">${seatLabel(player)}
-    <span><b>${player.seat===seat?'我':clean(player.name)}${player.bot?' · 电脑':''}</b><small>${playerStatus(player)}</small></span>${player.mic?icon('mic'):''}</button>`).join('')}</div>`
+    <span><b>${player.seat===seat?'我':playerLabel(player)}</b><small>${playerStatus(player)}</small></span>${player.mic?icon('mic'):''}</button>`).join('')}</div>`
 }
 function die(value){
   const dots=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]]
@@ -697,7 +701,7 @@ function scene(room,me,animation){
     ${miniMap(room,seat)}
     <div class="right-file"><button class="glance" data-do="profile" aria-label="查看我的人生状态">
       <span class="self"><span class="avatar face" style="--seat:${palette[seat]}">${likeness(me.look)}</span>
-        <span><strong>${clean(me.name)}</strong><small>${careerName(me)}</small></span></span>
+        <span><strong translate="no">${clean(me.name)}</strong><small>${careerName(me)}</small></span></span>
       <span class="amount"><small>${icon('wallet')} 手中现金</small><b>${money(me.cash)}</b></span>
       <span class="amount"><small>${icon('chart')} 月现金流</small><b class="${me.monthly<0?'down':'up'}">${signed(me.monthly)}</b></span>
       <span class="vitality ${me.energy<=1?'down':''}"><small>${me.energy} / 10　 精力</small><i style="--energy:${Math.max(0,me.energy)*10}%"></i></span>
@@ -807,7 +811,7 @@ function sendGuideTitle(){
   brush.font='bold 42px serif'
   brush.fillText('Life Orbit',240,130)
   brush.font='20px sans-serif'
-  brush.fillText('人生沙盘　20 — 60 岁',240,180)
+  brush.fillText(language()==='en'?'Life simulation · Ages 20–60':'人生沙盘　20 — 60 岁',240,180)
   card.toBlob(async blob=>{
     if(!blob||blob.size>65536) return
     const data=await blob.arrayBuffer()
@@ -955,7 +959,7 @@ function connect(data,attempt=0){
   client.onclose=disconnected
   client.onopen=()=>{
     if(socket!==client) return
-    client.send(JSON.stringify({...data,host,join}))
+    client.send(JSON.stringify({...data,host,join,language:language()}))
     sent=true
   }
   client.onmessage=event=>{
@@ -1239,6 +1243,10 @@ document.addEventListener('click',async event=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden){endDirect();coach.interrupt();voice.clearPresenter()}})
 window.addEventListener('pagehide',()=>{endDirect();coach.interrupt()})
 window.addEventListener('pageshow',event=>{if(event.persisted) location.reload()})
+installLanguage(next=>{
+  stopDictation()
+  if(host&&ready&&room) send({type:'language',language:next})
+},()=>room?.players.filter(player=>!player.bot).map(player=>player.name)||[])
 if(key||host){
   view.innerHTML='<div class="spinner"></div>'
   connect({type:'resume',key})

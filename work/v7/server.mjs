@@ -3,6 +3,7 @@ import {createInterface} from 'node:readline'
 import {randomBytes} from 'node:crypto'
 import {readFileSync,readdirSync} from 'node:fs'
 import {WebSocketServer,WebSocket} from 'ws'
+import {toEnglish} from './english.js'
 import {lines,guidance,sceneKey,reminder,ageCue,turnReaction} from './coach.mjs'
 import {durations,defaultDuration} from './economy.mjs'
 import {createSpeechChannel} from './asr-channel.mjs'
@@ -26,6 +27,7 @@ const {prepareTutorial,tutorialAction,startWhenReady,replay,act,tick,depart,view
 const secret=()=>randomBytes(24).toString('base64url')
 const hostKey=secret()
 const files=new Map(Object.entries({'/':'index.html','/style.css':'style.css','/app.js':'app.js',
+  ...Object.fromEntries(['language.js','english.js','english-ui.js','english-a.js','english-b.js','english-c.js','english-commands.js','english.css'].map(file=>['/'+file,file])),
   '/profile-commands.mjs':'profile-commands.mjs','/speech-input.js':'speech-input.js',
   '/camera.js':'camera.js','/camera.css':'camera.css',
   '/tutorial.js':'tutorial.js','/tutorial.css':'tutorial.css',
@@ -112,6 +114,19 @@ const send=(socket,payload)=>{
   if(socket?.readyState===WebSocket.OPEN) socket.send(JSON.stringify(payload))
 }
 let presenterState='offline',lastEvent='',shareBoard=false,lastImage=0,presenterError=''
+let hostLanguage='zh'
+function setHostLanguage(value){
+  if(!['en','zh'].includes(value)||hostLanguage===value) return
+  hostLanguage=value
+  guideScene=lastEvent=''
+  presenter.setLanguage?.(value)
+}
+function localized(value){
+  return hostLanguage==='en'?toEnglish(value):value
+}
+function announcement(value){
+  return hostLanguage==='en'?toEnglish(value,room.players.filter(player=>!player.bot).map(player=>player.name)):value
+}
 let useRealtime=false,voiceSettings=null,logWarning=''
 const directTag=0x58,voiceFrameBytes=1280,posterTag=0x50
 const guideIds=['opening',...Object.keys(lines)]
@@ -206,6 +221,7 @@ async function loadPresenter(){
   logWarning=''
   const onError=()=>{logWarning='本次运行有小星会话记录写入失败，请检查本机日志目录权限或可用空间。'}
   ;({presenter,transcribe}=createVoiceProvider(settings,presenterCallbacks,onError))
+  presenter.setLanguage?.(hostLanguage)
   if(room){
     if(!autoPresenter()) publish()
   }else if(useRealtime) presenter.start({standby:true})
@@ -281,7 +297,7 @@ function guideTable(){
     players:state.players.map(({seat,won,eliminated,flow})=>({seat,won,eliminated,flow}))}
   reminded=false
   if(milestone&&state.phase==='finished') return
-  if(prompt.named) presenter.guide(prompt.id,prompt.text,prompt.interactive)
+  if(prompt.named) presenter.guide(prompt.id,announcement(prompt.text),prompt.interactive)
   else presenter.guide(playerSpeaking()?'':prompt.id)
 }
 function deadlineReminder(now){
@@ -291,7 +307,7 @@ function deadlineReminder(now){
   const cue=reminder(view(room,actor),actor.seat)
   if(cue){
     reminded=true
-    presenter.guide(cue.id,cue.named?cue.text:'')
+    presenter.guide(cue.id,cue.named?announcement(cue.text):'')
   }
 }
 const sentProfiles=new WeakSet()
@@ -303,8 +319,9 @@ function publish(){
   const eventId=[phase,round,event?.id,bell,difficulty,roster].join('-')
   if(presenter.active&&lastEvent!==eventId){
     lastEvent=eventId
-    presenter.event({phase,round,age,bell,active,dice,difficulty,event:event?.title,offers:event?.options.map(option=>option.name),
-      players:players.map(({seat,income,worth,left,bot,flow,energy,achieved,position})=>({seat,income,worth,left,bot:!!bot,flow,energy,achieved,position})),winners})
+    presenter.event({phase,round,age,bell,active,dice,difficulty,event:localized(event?.title),offers:event?.options.map(option=>localized(option.name)),
+      language:hostLanguage,
+      players:players.map(({seat,income,worth,left,bot,flow,energy,achieved,position})=>({seat,income,worth,left,bot:!!bot,flow:localized(flow),energy,achieved,position})),winners})
   }
   updateHandoff()
   guideTable()
@@ -465,6 +482,7 @@ sockets.on('connection',(socket,local,lanGuest=false)=>{
       if(!member){
         if(!['enter','resume'].includes(data.type)) throw Error('请先进入房间')
         member=identify(data,local,lanGuest)
+        if(local&&data.host===hostKey) setHostLanguage(data.language)
         if(!member){
           clearTimeout(authTimeout)
           if(useRealtime&&presenterState==='offline') presenter.start({standby:true})
@@ -487,10 +505,13 @@ sockets.on('connection',(socket,local,lanGuest=false)=>{
       }
       const item=current(member)
       if(lanGuest&&['camera','address','voice'].includes(data.type)) throw Error('局域网访客请使用手动操作')
-      if(['start','target','duration','difficulty','replay','retry','presenter'].includes(data.type)&&member.seat!==0) throw Error('仅限房主操作')
+      if(['start','target','duration','difficulty','replay','retry','presenter','language'].includes(data.type)&&member.seat!==0) throw Error('仅限房主操作')
       if(room.tutorial&&['target','duration','difficulty','profile','retry','start'].includes(data.type))
         throw Error('请等大家完成或跳过教学')
       switch(data.type){
+        case 'language':
+          setHostLanguage(data.language)
+          break
         case 'drawHistory': return send(socket,{drawHistory:drawHistory(room,item,data.before)})
         case 'difficulty':
           if(room.phase!=='waiting') throw Error('已经启程，不能调整难度')

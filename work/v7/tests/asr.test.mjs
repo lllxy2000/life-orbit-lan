@@ -15,7 +15,7 @@ function fakeClock(t){
     for(let elapsed=0;elapsed<ms;elapsed+=20) t.mock.timers.tick(Math.min(ms-elapsed,20))
   }
 }
-function session(t,request=async()=>credentials){
+function session(t,request=async()=>credentials,language='zh'){
   const events=[],sent=[],calls=[]
   const socket=new EventEmitter()
   socket.readyState=1
@@ -26,7 +26,7 @@ function session(t,request=async()=>credentials){
   const finalize=(id,sequence,text)=>receive('input_audio_transcription.finalized',{
     item_id:id,sequence,record:{current:{text}}
   })
-  const provider=createTranscription({provider:mockProvider,token,ready:()=>events.push('ready'),result:text=>events.push({text}),
+  const provider=createTranscription({provider:mockProvider,token,language,ready:()=>events.push('ready'),result:text=>events.push({text}),
     error:error=>events.push({error})},{
     request:(url,options)=>{calls.push({url,options});return request(url,options)},
     connect:(url,options)=>{calls.push({url,options});return socket}
@@ -112,6 +112,20 @@ test('仅合并不重复的正式片段，拒绝片段、临时字幕、对话�
   provider.finish()
   tick(20000)
   assert.equal(events.length,2)
+})
+
+test('英文指令按顺序合并正式片段，保留多词职业与标点',async t=>{
+  const tick=fakeClock(t)
+  const {prepare,begin,provider,events,receive,finalize,sent}=session(t,undefined,'en')
+  await prepare()
+  assert.match(sent[0].session.system_prompt,/English/)
+  begin()
+  receive('input_audio_transcription.finalized',{item_id:'b',sequence:2,record:{
+    segments:[{text:' Manager'},{text:','},{text:'long'},{text:'hair'}]}})
+  finalize('a',1,'career Product')
+  provider.finish()
+  tick(1600)
+  assert.deepEqual(events,['ready',{text:'career Product Manager, long hair'}])
 })
 
 test('finish 后先排完所有输入帧，不同玩家的转写互相隔离',async t=>{

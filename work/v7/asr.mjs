@@ -8,15 +8,21 @@ const connectMs=15000,permissionMs=25000,recordMs=12500,drainMs=15000
 const silenceMs=1200,settleMs=450,finalWaitMs=4000
 const silence=Buffer.alloc(chunkBytes).toString('base64')
 
-function transcription(record){
+function joinTranscript(parts,language){
+  if(language!=='en') return parts.join('').trim()
+  return parts.map(part=>part.trim()).filter(Boolean).join(' ').replace(/\s+([,.!?;:’'])/g,'$1')
+}
+
+function transcription(record,language){
   if(record?.current?.rejected) return ''
   const text=record?.current?.text
   if(typeof text==='string'&&text.trim()) return text.trim()
   if(!Array.isArray(record?.segments)) return ''
-  return record.segments.map(segment=>!segment?.rejected&&typeof segment?.text==='string'?segment.text:'').join('').trim()
+  const parts=record.segments.map(segment=>!segment?.rejected&&typeof segment?.text==='string'?segment.text:'')
+  return joinTranscript(parts,language)
 }
 
-export function createTranscription({provider,token,ready,result,error,beginSession},{request=fetch,connect=(url,options)=>new WebSocket(url,options)}={}){
+export function createTranscription({provider,token,ready,result,error,beginSession,language='zh'},{request=fetch,connect=(url,options)=>new WebSocket(url,options)}={}){
   const pending=new AbortController(),queue=[],finals=new Map()
   let phase='idle',socket,timer,deadline,log,finishing=false,frames=0
   let sample=0,nextTick=0,drainedAt,lastFinal=0,length=0
@@ -49,7 +55,9 @@ export function createTranscription({provider,token,ready,result,error,beginSess
     catch{fail('语音识别发送失败，请重试。','ASR_SEND_FAILED')}
   }
   function complete(){
-    const text=[...finals.values()].sort((a,b)=>a.sequence-b.sequence).map(part=>part.text).join('').trim()
+    const parts=[...finals.values()].sort((a,b)=>a.sequence-b.sequence).map(part=>part.text)
+    const text=joinTranscript(parts,language)
+    if(text.length>maxText) return fail('这句话太长，请分成两次说。','ASR_TEXT_LIMIT')
     if(!text) return fail('没有收到有效的语音转写，请重试。','ASR_NO_TRANSCRIPT')
     close()
     result(text)
@@ -74,7 +82,7 @@ export function createTranscription({provider,token,ready,result,error,beginSess
     if(type==='error') return fail('语音识别服务未能继续，请稍后再试。')
     if(phase==='connecting'&&type==='session.created'){
       phase='configuring'
-      send({type:'session.update',session:{video_enabled:false,output_media:'json',system_prompt:'请保持静听，不要回复。'}})
+      send({type:'session.update',session:{video_enabled:false,output_media:'json',system_prompt:language==='en'?'Listen silently to the English speech. Do not reply.':'请保持静听，不要回复。'}})
     }else if(phase==='configuring'&&(type==='session.ready'||type==='session.updated'&&message.ready===true)){
       phase='ready'
       limit(permissionMs)
@@ -86,7 +94,7 @@ export function createTranscription({provider,token,ready,result,error,beginSess
     }else if(phase==='streaming'&&type==='input_audio_transcription.finalized'){
       const {item_id:id,sequence,record}=message
       if(typeof id!=='string'||!id||id.length>256||finals.has(id)||!Number.isSafeInteger(sequence)||message.rejected) return
-      const text=transcription(record)
+      const text=transcription(record,language)
       if(!text) return
       length+=text.length
       if(length>maxText) return fail('这句话太长，请分成两次说。','ASR_TEXT_LIMIT')

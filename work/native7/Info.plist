@@ -15,7 +15,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>zh_CN</string>
     <key>CFBundleLocalizations</key>
-    <array><string>zh-Hans</string></array>
+    <array><string>zh-Hans</string><string>en</string></array>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleVersion</key>
